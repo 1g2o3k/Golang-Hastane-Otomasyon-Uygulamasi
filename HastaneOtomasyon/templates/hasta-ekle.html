@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Yeni Hasta Ekle</title>
+    <link href="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.css" rel="stylesheet" />
+</head>
+<body class="bg-gray-700 text-white">
+<div class="flex justify-center items-center h-screen">
+    <div class="container bg-blue-500 border border-white p-5 rounded-lg">
+        <center><h2 class="text-xl mb-3">Yeni Hasta Ekle</h2></center>
+
+        <form action="/hasta-ekle" method="POST" class="form">
+            <div class="form-group mb-4">
+                <label for="adsoyad" class="block mb-1">Ad Soyad:</label>
+                <input type="text" id="adsoyad" name="adsoyad" required class="w-full p-2 text-gray-900 bg-white border border-gray-300 rounded focus:outline-none focus:ring-4 focus:ring-gray-100 dark:bg-gray-800 dark:text-white dark:border-gray-600">
+            </div>
+
+            <div class="form-group mb-4">
+                <label for="yas" class="block mb-1">Yaş:</label>
+                <input type="number" id="yas" name="yas" min="0" max="150" required class="w-full p-2 text-gray-900 bg-white border border-gray-300 rounded focus:outline-none focus:ring-4 focus:ring-gray-100 dark:bg-gray-800 dark:text-white dark:border-gray-600">
+            </div>
+
+            <div class="form-group mb-4">
+                <label for="cinsiyet" class="block mb-1">Cinsiyet:</label>
+                <select id="cinsiyet" name="cinsiyet" required class="w-full p-2 text-gray-900 bg-white border border-gray-300 rounded focus:outline-none focus:ring-4 focus:ring-gray-100 dark:bg-gray-800 dark:text-white dark:border-gray-600">
+                    <option value="">Seçiniz</option>
+                    <option value="Erkek">Erkek</option>
+                    <option value="Kadın">Kadın</option>
+                    <option value="Diğer">Diğer</option>
+                </select>
+            </div>
+
+            <div class="form-actions flex justify-center gap-2">
+                <button type="submit" class="text-gray-900 bg-white border border-gray-300 focus:outline-none hover:bg-gray-100 focus:ring-4 focus:ring-gray-100 font-medium text-sm px-5 py-2.5 dark:bg-gray-800 dark:text-white dark:border-gray-600 dark:hover:bg-gray-700 dark:hover:border-gray-600 dark:focus:ring-gray-700">Kaydet</button>
+                <a href="/hastalar" class="text-gray-900 bg-white border border-gray-300 focus:outline-none hover:bg-gray-100 focus:ring-4 focus:ring-gray-100 font-medium text-sm px-5 py-2.5 dark:bg-gray-800 dark:text-white dark:border-gray-600 dark:hover:bg-gray-700 dark:hover:border-gray-600 dark:focus:ring-gray-700">İptal</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.js"></script>
+</body>
+</html>

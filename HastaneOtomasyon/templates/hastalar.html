@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Hastalar Listesi</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.css" rel="stylesheet" />
+</head>
+<body class="bg-gray-700 text-white">
+<div class="flex justify-center items-center h-screen">
+    <div class="container bg-blue-500 border border-white p-5 rounded-lg">
+        <center><h2 class="text-xl mb-3">Hastalar Listesi</h2></center>
+
+        <div class="actions flex justify-center mb-4">
+            <a href="/hasta-ekle" class="text-gray-900 bg-white border border-gray-300 focus:outline-none hover:bg-gray-100 focus:ring-4 focus:ring-gray-100 font-medium text-sm px-5 py-2.5 dark:bg-gray-800 dark:text-white dark:border-gray-600 dark:hover:bg-gray-700 dark:hover:border-gray-600 dark:focus:ring-gray-700">Yeni Hasta Ekle</a>
+        </div>
+
+        <table class="w-full border border-white">
+            <thead>
+            <tr class="bg-gray-800">
+                <th class="p-2 border-b border-white">ID</th>
+                <th class="p-2 border-b border-white">Ad Soyad</th>
+                <th class="p-2 border-b border-white">Yaş</th>
+                <th class="p-2 border-b border-white">Cinsiyet</th>
+                <th class="p-2 border-b border-white">İşlemler</th>
+            </tr>
+            </thead>
+            <tbody>
+            {{range .}}
+            <tr class="hover:bg-gray-600">
+                <td class="p-2 border-b border-white">{{.ID}}</td>
+                <td class="p-2 border-b border-white">{{.AdSoyad}}</td>
+                <td class="p-2 border-b border-white">{{.Yas}}</td>
+                <td class="p-2 border-b border-white">{{.Cinsiyet}}</td>
+                <td class="actions flex justify-center gap-2 p-2 border-b border-white">
+                    <a href="/hasta-duzenle?id={{.ID}}" class="text-gray-900 bg-white border border-gray-300 focus:outline-none hover:bg-gray-100 focus:ring-4 focus:ring-gray-100 font-medium text-sm px-4 py-1.5 dark:bg-gray-800 dark:text-white dark:border-gray-600 dark:hover:bg-gray-700 dark:hover:border-gray-600 dark:focus:ring-gray-700">Düzenle</a>
+                    <form action="/hasta-sil" method="POST" style="display: inline;">
+                        <input type="hidden" name="id" value="{{.ID}}">
+                        <button type="submit" class="text-gray-900 bg-white border border-gray-300 focus:outline-none hover:bg-gray-100 focus:ring-4 focus:ring-gray-100 font-medium text-sm px-4 py-1.5 dark:bg-gray-800 dark:text-white dark:border-gray-600 dark:hover:bg-gray-700 dark:hover:border-gray-600 dark:focus:ring-gray-700" onclick="return confirm('Bu hastayı silmek istediğinizden emin misiniz?')">Sil</button>
+                    </form>
+                </td>
+            </tr>
+            {{end}}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.js"></script>
+</body>
+</html>
